@@ -1,0 +1,24 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Raw and derived data
+data/*
+!data/README.md
+
+# Generated run outputs
+physindy_v2_results.csv
+physindy_v3_results.csv
+physindy_v4_results.csv
+physindy_v5_law.csv
+sindy_improved_results/
+*.prediction.csv
+
+# Local caches and editor state
+.pytest_cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/
