@@ -27,5 +27,3 @@ BNU_SOI/
 - PXP：49
 - ONE：1
 
-现有主数据目录中另有 `DP_right1_副本2.csv`，它与 `DP_right1.csv` 完全相同，不应参与平均指标。
-
