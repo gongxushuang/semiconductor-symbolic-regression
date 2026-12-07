@@ -12,13 +12,13 @@
 
 | 版本 | 作用 | 文件 |
 |---|---|---|
-| V1（待确认） | 物理函数库、峰区加权、Divide-and-Reduce 和 Gaussian gate | `src/v1/improved_sindy.py` |
+| V1 | 传统 SINDy 多项式/初等函数库与 STLSQ 基线 | `src/v1/traditional_sindy.py` |
 | V2 | 保号对数、可平移/缩放核、变量投影、加权 STLSQ | `src/v2/physindy_peakmape.py` |
 | V3 | 去除共线项、列归一化贡献阈值、平滑外层和可复现划分 | `src/core/physindy_v3.py` |
 | V4 | 在对数域使用物理剖面的对数，使公式成为物理因子乘积 | `src/core/physindy_v4.py` |
 | V5 | 从逐份拟合推进到同族数据的平移律、母曲线和扩散长度 | `src/core/physindy_v5_law.py` |
 
-V1 的文件头没有直接标出版本号，因此当前只把 `improved_sindy.py` 记为 V1 候选。详细证据和冲突见 `docs/version_history.md` 与 `docs/reproduction_report.md`。
+物理函数库、峰区加权和 Divide-and-Reduce 位于 `src/experiments/divide_reduce/`，这是真实探索分支，但不属于正式 V1～V5 编号。
 
 ## 已验证结果
 
@@ -32,11 +32,10 @@ V1 的文件头没有直接标出版本号，因此当前只把 `improved_sindy.
 
 ```text
 src/
-  v1/           V1 候选实现
-  v2/           V2 实现
+  v1/           V1 传统 SINDy 与三档候选库
+  v2/           V2 物理函数核
   core/         V3、V4、V5、WNMF
-  baseline/     传统 SINDy 基线与外推实验
-  experiments/  外推、不变性、可证伪实验
+  experiments/  Divide-and-Reduce 分支，以及外推、不变性、可证伪实验
 results/        各版本直接结果和复跑结果
 figures/        可追溯的核心图表
 docs/           项目说明、版本历史、证据与待确认事项
@@ -93,7 +92,7 @@ V5 会在当前工作目录写入 `physindy_v5_law.csv`。运行前应确保 `DP
 传统 SINDy：
 
 ```bash
-python3 src/baseline/traditional_sindy.py \
+python3 src/v1/traditional_sindy.py \
   "$BNU_SOI_DIR/DP/DP_right0.csv"
 ```
 
@@ -106,6 +105,10 @@ python3 src/baseline/traditional_sindy.py \
 1. DP、DN、PXB、PXP 四个缩写的物理含义尚待确认。
 2. 文件名中的数字目前只能推断为与几何平移有关的参数，尚无仿真方说明。
 3. `z` 是单一杂质浓度还是净掺杂浓度尚未确认。
-4. V1 的评审结果与当前代码之间缺少一次可追溯的代码或配置变更。
+4. 物理先验 Divide-and-Reduce 探索分支的评审结果与当前代码之间缺少一次可追溯的代码或配置变更。
 5. 中期报告的 V2 表格与当前直接结果表不是同一次运行的完整对应，引用时需注明复跑口径。
+
+## 个人贡献
+
+按用户确认口径：用户全权负责项目；另外两位同学主要参与实验执行和记录整理。申请材料中的具体表述仍应与实际分工保持一致。
 

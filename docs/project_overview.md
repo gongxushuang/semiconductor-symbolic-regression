@@ -15,18 +15,17 @@
 
 ## 2. 方法演进
 
-### V1 候选
+### V1：传统 SINDy
 
-`improved_sindy.py` 使用多项式、误差函数、互补误差函数和 Gaussian 函数构造物理相关函数库，结合峰区加权、Global + Peak Residual 的 Divide-and-Reduce、Gaussian gate 和批次搜索。
+V1 使用不含物理先验的多项式与初等函数库，通过 STLSQ 选择非零项。DP_right0 上测试了 3 次多项式、5 次多项式和 5 次多项式加初等函数三档库。
 
-它还包含多种消融结构：
+三档结果分别为：
 
-- Baseline；
-- Physical Library；
-- Physical Peak Weighted；
-- Divide-and-Reduce。
+- R2：0.9310、0.9904、0.9971；
+- MAPE：21.83%、7.29%、4.55%；
+- 非零项：10、21、30。
 
-V1 的代码与结果对应关系仍有一个未闭合问题：当前代码复现出的是一轮较早结果，而评审文档引用的是另一轮结果。详见 `reproduction_report.md`。
+提高精度必须持续扩库，最终所有候选列都被保留，稀疏约束没有真正兑现。这构成 V2 引入物理函数和保号对数的动机。
 
 ### V2
 
@@ -84,6 +83,12 @@ V5 将研究单位从“一份数据”提升为“同族数据”。对 DP 族�
 - 母曲线描述残差标准差：约 0.0087 log10，即约 2.0%。
 
 这里的 MAPE 仍受近本底区域影响，解释时应同时报告 Peak5% 和 log 域指标。
+
+## 探索分支：Divide-and-Reduce
+
+正式 V1～V5 之外还存在一条探索路径：`src/experiments/divide_reduce/improved_sindy.py`。它组合物理函数库、峰区加权、Global + Peak Residual 的 Divide-and-Reduce、Gaussian gate 和批次搜索，并比较 Baseline、Physical Library、Peak Weighted 与 Divide-and-Reduce 四种结构。
+
+该分支在六算例评审记录中把平均 Peak MAPE 从 Baseline 的 6.21% 降至 Physical Library 的 3.68%、Peak Weighted 的 1.49% 和 Divide-and-Reduce 的 0.65%。但当前代码复现出的是另一轮早期结果，且该分支不属于正式 V1～V5。
 
 ## 3. 研究边界
 

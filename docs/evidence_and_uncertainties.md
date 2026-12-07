@@ -11,12 +11,13 @@
 
 ## 需要谨慎或等待确认
 
-### V1 的结果来源
+### 探索分支的结果来源
 
 当前 `improved_sindy.py` 可复现 `sindy_improved_results` 的较早结果，但不能复现评审文档引用的较好结果。较好结果在 `sindy_improved_results 2` 中，且 `sindy_improved_results 3` 与其逐文件相同。
 
 在找到对应代码或配置前：
 
+- 不把该分支写成正式 V1；
 - 不把 0.61% Peak MAPE 写成“当前代码复现结果”；
 - 可以写成“项目一轮内部实验记录为 0.61%，待补充可复现配置”。
 
