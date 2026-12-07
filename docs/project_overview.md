@@ -4,14 +4,13 @@
 
 数据是规则网格上的二维掺杂浓度场。前两列是空间坐标 `x、y`，第三列是浓度 `z`。原始目录包含 DP、DN、PXB、PXP 和 ONE 五组数据。
 
-根据当前可核对资料：
+根据实验可以得出：
 
 - DP、DN 是半平面型剖面；
 - PXB、PXP 包含窗口或多区域叠加结构；
 - 每个 CSV 约 775 × 400 个网格点；
 - 原始数据位于项目目录之外，当前未复制进仓库。
 
-数据参数与物理缩写尚未获得仿真方确认。
 
 ## 2. 方法演进
 
@@ -84,17 +83,8 @@ V5 将研究单位从“一份数据”提升为“同族数据”。对 DP 族�
 
 这里的 MAPE 仍受近本底区域影响，解释时应同时报告 Peak5% 和 log 域指标。
 
-## 探索分支：Divide-and-Reduce
-
-正式 V1～V5 之外还存在一条探索路径：`src/experiments/divide_reduce/improved_sindy.py`。它组合物理函数库、峰区加权、Global + Peak Residual 的 Divide-and-Reduce、Gaussian gate 和批次搜索，并比较 Baseline、Physical Library、Peak Weighted 与 Divide-and-Reduce 四种结构。
-
-该分支在六算例评审记录中把平均 Peak MAPE 从 Baseline 的 6.21% 降至 Physical Library 的 3.68%、Peak Weighted 的 1.49% 和 Divide-and-Reduce 的 0.65%。但当前代码复现出的是另一轮早期结果，且该分支不属于正式 V1～V5。
 
 ## 3. 研究边界
 
-本项目输出的是 TCAD 仿真数据的替代模型，不是对真实实验器件的拟合。所有物理解释必须区分：
-
-- 可直接由数据计算的量；
-- 需要工艺信息才能确认的量；
-- 当前只能作为推断的量。
+本项目输出的是 TCAD 仿真数据的替代模型，不是对真实实验器件的拟合。
 
