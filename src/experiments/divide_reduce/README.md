@@ -10,5 +10,4 @@
 - 阈值扫描、函数筛选和复杂度/物理惩罚；
 - Baseline、Physical Library、Peak Weighted、Divide-and-Reduce 四种消融结构。
 
-评审文档记录的六算例平均 Peak MAPE 为 0.6057%，但当前代码复现出的另一轮结果为 1.1761%。在补齐缺失配置前，不在申请材料中把它写成可复现的正式成果。
 
